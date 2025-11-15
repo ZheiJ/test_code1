@@ -38,4 +38,9 @@ public class UserController {
     public String change(@PathVariable int id,@RequestParam String new_name){
         return userService.change(id,new_name);
     }
+
+    @PostMapping("/delete")
+    public String delete(@RequestBody List<Integer> id){
+        return userService.delete(id);
+    }
 }

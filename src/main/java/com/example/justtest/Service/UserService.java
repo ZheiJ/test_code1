@@ -11,4 +11,5 @@ public interface UserService {
     String change (int id,String new_name);
 
     List<User> queryAll(int pageNum,int pageSize);
+    String delete(List<Integer> id);
 }

@@ -2,10 +2,7 @@ package com.example.justtest.Mapper;
 
 import com.example.justtest.Entity.User;
 import com.example.justtest.Service.UserService;
-import org.apache.ibatis.annotations.Insert;
-import org.apache.ibatis.annotations.Mapper;
-import org.apache.ibatis.annotations.Select;
-import org.apache.ibatis.annotations.Update;
+import org.apache.ibatis.annotations.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -31,4 +28,8 @@ public interface UserMapper {
 
     @Update("UPDATE tb_user SET nick_name = #{new_name} WHERE id = #{id}")
     int GetById(int id,String new_name);
+
+    //要用foreach 不适合用注解写
+
+    boolean delete(List<Integer> id);
 }

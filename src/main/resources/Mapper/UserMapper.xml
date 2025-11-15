@@ -14,4 +14,13 @@
         values (#{password}, #{phone})
     </select>
 
+    <!-- 删除多条数据，通过 IN 关键字匹配ID列表
+         parameterType为传入值类型 -->
+    <delete id="delete" parameterType="java.util.List">
+        DELETE FROM tb_user
+        WHERE id IN
+        <foreach collection="list" item="id" open="(" separator="," close=")">
+            #{id}  <!-- 遍历List中的每个ID，拼接为 (1,2,3) 形式 -->
+        </foreach>
+    </delete>
 </mapper>

@@ -48,4 +48,11 @@ public class UserServiceImpl implements UserService {
         userMapper.GetById(id,new_name);
         return "ok";
     }
+
+    @Override
+    public String delete(List<Integer> id) {
+        if(userMapper.delete(id)) return "ok";
+        else return "false";
+    }
+
 }
